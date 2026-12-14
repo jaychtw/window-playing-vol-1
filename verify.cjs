@@ -9,7 +9,7 @@ function unpack(s){const b=zlib.gunzipSync(Buffer.from(s,'base64'));return new D
 let T={};new Function('exports','module',vendor)(T,{exports:T});
 let nodes={},win={},cv={},get=id=>nodes[id]??={id,children:[],style:{},classList:{add(){},remove(){}},setAttribute(k,v){this[k]=v},dataset:{},replaceChildren(){this.children=[]},append(e){this.children.push(e)},getBoundingClientRect(){return {bottom:94,top:id==='foot'?790:665}}},fr,now=0,rendered=0,results=[];
 T.WebGLRenderer=class{domElement=cv;setPixelRatio(){}setSize(){}render(s,c){c.updateMatrixWorld();rendered++}};
-const doc={getElementById:get,body:{append(){}},createElement:()=>get(Math.random())};
+const doc={documentElement:{},getElementById:get,body:{append(){}},createElement:()=>get(Math.random())};
 let s=code.replace(/const raw=Uint8Array[^]*?\.arrayBuffer\(\)\),len=/,'const d=unpack(s),len=').replace("})().catch(e=>{document.getElementById('title').textContent='Open in a current WebGL browser';console.error(e)})",'return {models,pose,spans,select,drive,scene,cam,get:()=>[model,time,playing,id]}})()')
 let api=await new Function('THREE','window','document','innerHeight','innerWidth','devicePixelRatio','performance','requestAnimationFrame','cancelAnimationFrame','location','assets','unpack','return '+s.trim())(T,win,doc,844,390,1,{now:()=>now},f=>{fr=f;return 1},()=>fr=null,{hash:''},assets,unpack)
 let tick=()=>{now+=40;let f=fr;fr=null;f?.(now)};
@@ -42,7 +42,7 @@ for(let i=0;i<3;i++){
   assert(Math.abs(root.position.z-(j===1?12:0))<.001)
  }
  results.push([i,j,n,i===2?'n/a':min.toFixed(3),root.position.z.toFixed(2),root.rotation.y.toFixed(2)])
- get('replay').onclick();tick();get('play').onclick();get('rate').onclick();get('seek').oninput({target:{value:500}});get('rate').onclick();get('rate').onclick()
+ get('lang').onclick();assert.equal(doc.documentElement.lang,'zh-Hant');get('lang').onclick();get('replay').onclick();tick();get('play').onclick();get('rate').onclick();get('seek').oninput({target:{value:500}});get('rate').onclick();get('rate').onclick()
  }
  get('drive').onclick();for(let key of ['KeyW','KeyA','KeyS','KeyD']){win.onkeydown({code:key,key:'x',preventDefault(){}});for(let k=0;k<21;k++)tick();win.onkeyup({code:key});for(let k=0;k<12;k++)tick()}
  get('inspect').onclick();if(root.position.length()>1e-5)throw Error("reset")

@@ -1,4 +1,12 @@
-# Blender Sandbox · Mechs
+# Window Playing · Vol. I
+
+*Window shopping, but you get to play.*
+
+[Play at Jolly Chubby Studio](https://jollychubbystudio.com/window-playing-vol-1/) · [櫥窗玩趣 · 第一集](https://jollychubbystudio.com/games/window-playing-vol-1/)
+
+![Window Playing · Vol. I](art/960.webp)
+
+Choose 繁 or EN to change the controls without interrupting a sequence.
 
 [Download the standalone viewer](https://github.com/jaychtw/blender-sandbox-mechs/raw/refs/heads/main/index.html) and open the saved HTML in a recent browser with WebGL and gzip DecompressionStream support. It works offline. GitHub's file preview shows source.
 

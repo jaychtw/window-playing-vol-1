@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dougram, Terrapin & Nereid • Motion sandbox</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Window Playing · Vol. I</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:14px system-ui;color:#1c282e;background:radial-gradient(ellipse at 50% 44%,#fff,#e3e6e5 62%,#bdc7cb);height:100dvh;overflow:hidden;user-select:none}
 canvas{position:absolute;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
@@ -22,9 +22,13 @@ button:disabled{opacity:.45}button{touch-action:manipulation}
 @media(max-width:879px){header{flex-direction:column;gap:6px;padding:11px}header>div{text-align:center}h1{font-size:24px}header small{display:none}header button,#modes button{padding:8px 10px}#modes{order:3}footer{padding:9px;justify-content:center}footer span{display:none}#dock{bottom:58px}#dock button{font-size:11px;padding:9px 8px}input{width:100px}}
 @media(max-height:535px){header{flex-direction:row;justify-content:space-between;padding:5px 10px}header>div{display:none}#modes{order:0;position:static;transform:none}#dock{bottom:42px;gap:3px}footer{padding:4px;justify-content:center}footer span{display:none}#dock button,#modes button,footer button,header button{padding:6px 8px;font-size:11px}#hint{display:none}}
 @media(min-width:880px) and (max-width:1110px){header{padding:16px 12px}header button{padding:9px 7px}#modes{position:static;transform:none}header small{font-size:9px}}@media(max-width:390px),(max-height:535px){header nav:not(#modes) button{font-size:11px;padding:7px 5px}header{gap:4px}}@media(max-height:535px) and (max-width:640px){header{flex-wrap:wrap;justify-content:center}}
+#note{display:block;letter-spacing:1.3px;color:#365563}
+@media(max-width:879px){#note{font-size:10px}header>div{display:flex;gap:12px;align-items:center}}
+@media(max-height:535px){header>div{display:none}}
+@media(max-width:395px){footer button{padding:9px 7px}footer nav{gap:3px}}
 </style>
-<header id="head"><div><small id="note">FORM STUDIES</small><h1 id="title">Loading…</h1></div><nav id="modes"><button id="inspect">Inspect</button><button id="actions">Actions</button><button id="drive">Free control</button></nav><nav><button id="a" disabled>A &nbsp; Dougram</button><button id="b" disabled>B &nbsp; Terrapin</button><button id="c" disabled>C &nbsp; Nereid</button></nav></header>
-<footer id="foot"><span>Drag to orbit · Pinch or scroll to zoom</span><nav><button id="front">Front</button><button id="side">Side</button><button id="back">Rear</button><button id="home">Reset</button></nav></footer>
+<header id="head"><div><small id="note">WINDOW PLAYING · VOL. I</small><h1 id="title">Loading…</h1></div><nav id="modes"><button id="inspect">Inspect</button><button id="actions">Actions</button><button id="drive">Free control</button></nav><nav><button id="a" disabled>A &nbsp; Dougram</button><button id="b" disabled>B &nbsp; Terrapin</button><button id="c" disabled>C &nbsp; Nereid</button></nav></header>
+<footer id="foot"><span id="instructions">Drag to orbit · Pinch or scroll to zoom</span><nav><button id="front">Front</button><button id="side">Side</button><button id="back">Rear</button><button id="home">Reset</button><button id="lang">繁</button></nav></footer>
 <section id="dock" hidden><div id="hint"></div><div id="row"></div><div id="transport" hidden><button id="replay">Replay</button><button id="play">Pause</button><input aria-label="Animation time" id="seek" type="range" min="0" max="1000" value="0"><button id="rate">1×</button></div></section>
 <script>/*The MIT License
 
@@ -81,7 +85,22 @@ async function decode(s){
 const ranges=[[["LFoot",7680],["LShin",13756],["LThigh",508],["RFoot",7680],["RShin",14548],["RThigh",888],["hip",4156],["body",7168],["head",15080],["LCap",5024],["LArm",952],["LFore",4188],["RCap",5024],["RArm",952],["RFore",4188],["body",188],["LFore",188],["body",188],["LFore",188],["body",188],["LFore",188],["body",376],["LFore",376],["LShin",568],["LFoot",564],["LCap",1544],["LShin",752],["body",1880],["RFore",188],["body",188],["RFore",188],["body",188],["RFore",188],["body",376],["RFore",376],["RShin",568],["RFoot",564],["RCap",1544],["RShin",752],["body",1692]],[["body",1636],["p0Thigh",2144],["p0Link",5224],["p0Shin",28264],["p0Foot",8908],["p1Thigh",2144],["p1Link",5224],["p1Shin",26896],["p1Foot",8908],["p2Thigh",2144],["p2Link",5224],["p2Shin",27704],["p2Foot",8908],["p3Thigh",2144],["p3Link",5224],["p3Shin",26896],["p3Foot",8908],["body",74252],["head",5512],["body",15104]],[["body",65808],["body",16736],["body",5684],["body",22928],["rotor-1",4352],["body",12760],["jaw-1_-1",1860],["jaw-1_1",1860],["body",22928],["rotor1",4352],["body",12760],["jaw1_-1",1860],["jaw1_1",1860]]];
 const V=(...p)=>new T.Vector3(...p),Q=(...p)=>new T.Quaternion().setFromEuler(new T.Euler(...p)),pi=Math.PI,{sin,cos}=Math;
 const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>(x=clamp(x),x*x*(3-2*x)),ramp=(x,a,b)=>smooth((x-a)/(b-a)),windowed=(x,a,b,c,d)=>ramp(x,a,b)*(1-ramp(x,c,d));
-const names=[['Pulse shot','Run','Dodge','Jump','Jump + turn'],['Patrol','March','Stumble + recover'],['Hover','Cruise','Salvage pass']];
+const english=[['Pulse shot','Run','Dodge','Jump','Jump + turn'],['Patrol','March','Stumble + recover'],['Hover','Cruise','Salvage pass']];
+let zh=false,names=english;
+const chinese=[['脈衝射擊','奔跑','閃避','跳躍','跳躍轉身'],['巡邏','快步行進','跌倒起身'],['懸停','巡航','打撈']];
+const labels={inspect:['Inspect','觀察'],actions:['Actions','動作'],drive:['Free control','自由操控'],front:['Front','正面'],side:['Side','側面'],back:['Rear','背面'],home:['Reset','重設'],replay:['Replay','重播'],lang:['繁','EN'],instructions:['Drag to orbit · Pinch or scroll to zoom','拖曳旋轉視角，雙指或滾輪縮放'],note:['WINDOW PLAYING · VOL. I','櫥窗玩趣 · 第一集']};
+const directionsText={a:'↶ 左轉',w:'↑ 前進',s:'↓ 後退',d:'右轉 ↷'};
+function hint(){
+ return mode===1?(id<0?(zh?'選擇動作':'Choose a sequence'):names[which][id]+' · '+spans[which][id].toFixed(1)+(zh?' 秒':' s')):(zh?'W / S · 前進與後退　A / D · 轉向':'W / S · forward and reverse     A / D · turn')
+}
+el('lang').onclick=()=>{
+ zh=!zh;names=zh?chinese:english;document.documentElement.lang=zh?'zh-Hant':'en';
+ for(const [k,v] of Object.entries(labels))el(k).textContent=v[+zh];
+ el('seek').setAttribute('aria-label',zh?'動畫時間':'Animation time');
+ if(!model)return;
+ Array.from(el('row').children).forEach((e,j)=>{e.textContent=mode===1?names[which][j]:zh?directionsText[e.dataset.dir]:e.dataset.en});
+ el('hint').textContent=hint();sync()
+};
 const spans=[[3.4,4.8,2.3,2.5,2.9],[10,5.4,5.5],[6,7,7.4]];
 function rig(mesh,i){
  const root=new T.Group(),parts={},batches={};let start=0;
@@ -279,7 +298,7 @@ function sync(){
  if(mode===2){
   pose(model,which,1,0,drive);model.position.x+=drive.x;model.position.z+=drive.z;model.rotation.order='YXZ';model.rotation.y=drive.yaw
  }else pose(model,which,id,time);
- el('play').textContent=playing?'Pause':'Play';
+ el('play').textContent=playing?(zh?'暫停':'Pause'):(zh?'播放':'Play');
  el('seek').value=id<0?0:Math.round(time/spans[which][id]*1000);
  el('rate').textContent=speed+'×';
  draw()
@@ -307,7 +326,7 @@ function wake(){if(!frame){prev=performance.now();frame=requestAnimationFrame(up
 function start(j){
  id=j;time=0;playing=true;
  Array.from(el('row').children).forEach((e,k)=>e.setAttribute('aria-pressed',k===id));
- el('transport').hidden=false;el('hint').textContent=names[which][j]+'  ·  '+spans[which][id].toFixed(1)+' s';sync();wake()
+ el('transport').hidden=false;el('hint').textContent=hint();sync();wake()
 }
 function setMode(m){
  if(!model)return;
@@ -317,11 +336,11 @@ function setMode(m){
  ['inspect','actions','drive'].forEach((n,i)=>el(n).setAttribute('aria-pressed',m===i));
  el('dock').hidden=!m;el('transport').hidden=true;
  const row=el('row');row.replaceChildren();
- el('hint').textContent=m===1?'Choose a sequence':'W / S · forward and reverse     A / D · turn';
+ el('hint').textContent=hint();
  if(m===1)names[which].forEach((name,j)=>{const e=document.createElement('button');e.textContent=name;e.onclick=()=>start(j);row.append(e)});
  if(m===2){
   for(const [k,n] of [['a','↶ Left'],['w','↑ Fwd'],['s','↓ Back'],['d','Right ↷']]){
-   const e=document.createElement('button');e.textContent=n;e.dataset.dir=k;
+   const e=document.createElement('button');e.textContent=zh?directionsText[k]:n;e.dataset.en=n;e.dataset.dir=k;
    e.onpointerdown=ev=>{ev.preventDefault();directions.set(ev.pointerId,k);e.setPointerCapture(ev.pointerId);e.classList.add('held');wake()};
    e.onpointerup=e.onlostpointercapture=e.onpointercancel=ev=>{directions.delete(ev.pointerId);e.classList.remove('held')};row.append(e)
   }
@@ -331,7 +350,7 @@ function setMode(m){
 function select(i){
  if(!models[i])return;
  if(model)scene.remove(model);which=i;model=models[i];scene.add(model);
- el('title').textContent=i===2?'Nereid 03':i?'Terrapin':'Dougram';el('note').textContent=i===2?'C   /   DEEP SEA SALVAGE':i?'B   /   ORIGINAL CONCEPT':'A   /   REFERENCE STUDY';
+ el('title').textContent=i===2?'Nereid 03':i?'Terrapin':'Dougram';el('note').textContent=labels.note[+zh];
  el('a').setAttribute('aria-pressed',!i);el('b').setAttribute('aria-pressed',i===1);el('c').setAttribute('aria-pressed',i===2);
  yaw=i===2?.51:i?.7:.476;pitch=i===2?.301:i?.332:.082;setMode(mode)
 }
